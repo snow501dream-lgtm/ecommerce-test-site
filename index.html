@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopTest — Demo E-commerce Store</title>
+  <meta name="description" content="Demo e-commerce store for GTM tracking and conversion testing.">
+
+  <!-- Google Tag Manager — Replace GTM-XXXXXXX with your container ID -->
+
+  <!-- End Google Tag Manager -->
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+  <!-- ===== Header ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo t-hdr-logo">Shop<span>Test</span></a>
+      <div class="header-actions">
+        <a href="tel:+1234567890" class="hdr-phone t-hdr-phone">+1 234 567 890</a>
+        <button class="cart-btn t-hdr-cart" onclick="openCart()">
+          🛒 <span class="cart-count" id="cart-count" style="display:none">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <div class="container">
+      <h1>Summer Sale — Up to 40% Off</h1>
+      <p>Free shipping on orders over $50. Shop our best-selling gadgets.</p>
+    </div>
+  </section>
+
+  <!-- ===== Products ===== -->
+  <section id="products" class="section">
+    <div class="container">
+      <h2 class="section-title">Featured Products</h2>
+      <div class="product-grid">
+
+        <!-- Product 1 -->
+        <div class="product-card t-card-earbuds">
+          <img src="https://picsum.photos/seed/earbuds/600/400" alt="Wireless Earbuds" loading="lazy">
+          <div class="card-body">
+            <h3>Wireless Earbuds Pro</h3>
+            <div class="price">$49.99<span class="old">$79.99</span></div>
+            <button class="btn btn-primary t-add-earbuds" data-add="p1" onclick="addToCart('p1')">Add to Cart</button>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="product-card t-card-watch">
+          <img src="https://picsum.photos/seed/watchband/600/400" alt="Smart Watch Band" loading="lazy">
+          <div class="card-body">
+            <h3>Smart Watch Band</h3>
+            <div class="price">$29.99<span class="old">$39.99</span></div>
+            <button class="btn btn-primary t-add-watch" data-add="p2" onclick="addToCart('p2')">Add to Cart</button>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="product-card t-card-charger">
+          <img src="https://picsum.photos/seed/charger/600/400" alt="USB-C Charger" loading="lazy">
+          <div class="card-body">
+            <h3>USB-C Fast Charger 65W</h3>
+            <div class="price">$19.99</div>
+            <button class="btn btn-primary t-add-charger" data-add="p3" onclick="addToCart('p3')">Add to Cart</button>
+          </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="product-card t-card-stand">
+          <img src="https://picsum.photos/seed/phonestand/600/400" alt="Phone Stand" loading="lazy">
+          <div class="card-body">
+            <h3>Phone Stand Holder</h3>
+            <div class="price">$12.99<span class="old">$19.99</span></div>
+            <button class="btn btn-primary t-add-stand" data-add="p4" onclick="addToCart('p4')">Add to Cart</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Order Confirmation ===== -->
+  <section id="confirmation" class="confirmation">
+    <div class="check-icon">&#10003;</div>
+    <h2>Order Confirmed!</h2>
+    <p>Thank you for your purchase.</p>
+    <p style="font-size:14px;color:var(--text-light);">
+      Order # <strong id="order-id">—</strong><br>
+      Total: <strong id="conf-value">$0.00</strong>
+    </p>
+    <a href="/" class="btn btn-primary t-keep-shopping" style="margin-top:16px;">Continue Shopping</a>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>ShopTest — Demo E-commerce Store for GTM Testing</p>
+      <p style="margin-top:4px;">
+        <a href="tel:+1234567890" class="t-ftr-phone">+1 234 567 890</a> &nbsp;|&nbsp;
+        <a href="mailto:support@shoptest.demo" class="t-ftr-email">support@shoptest.demo</a> &nbsp;|&nbsp;
+        <a href="#" class="t-ftr-privacy">Privacy Policy</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- ===== WhatsApp Float ===== -->
+  <a href="https://wa.me/1234567890" class="wa-float t-wa-float" target="_blank" rel="noopener">
+    💬 Chat
+  </a>
+
+  <!-- ===== Cart Overlay & Panel ===== -->
+  <div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+  <div class="cart-panel" id="cart-panel">
+    <div class="cart-panel-header">
+      <h3>Your Cart</h3>
+      <button class="cart-close t-cart-close" onclick="closeCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <div class="cart-empty" id="cart-empty-msg">Your cart is empty.</div>
+    </div>
+    <div class="cart-panel-footer">
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cart-total">$0.00</span>
+      </div>
+      <button class="btn btn-primary btn-lg t-cart-checkout" style="width:100%;" onclick="openCheckout()">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <!-- ===== Checkout Modal ===== -->
+  <div class="checkout-modal" id="checkout-modal">
+    <form id="checkout-form" class="checkout-form">
+      <h3>Checkout</h3>
+      <div class="form-group">
+        <label>Full Name *</label>
+        <input type="text" name="name" required placeholder="John Doe">
+      </div>
+      <div class="form-group">
+        <label>Email *</label>
+        <input type="email" name="email" required placeholder="john@example.com">
+      </div>
+      <div class="form-group">
+        <label>Phone</label>
+        <input type="tel" name="phone" placeholder="+1 234 567 890">
+      </div>
+      <div class="form-row">
+        <button type="button" class="btn btn-outline t-checkout-close" style="flex:1;" onclick="closeCheckout()">Cancel</button>
+        <button type="submit" class="btn btn-primary t-checkout-submit" style="flex:1;">Place Order</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
