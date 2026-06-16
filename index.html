@@ -24,9 +24,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a href="/" class="logo t-hdr-logo">Shop<span>Test</span></a>
       <div class="header-actions">
         <a href="tel:+1234567890" class="hdr-phone t-hdr-phone">+1 234 567 890</a>
-        <button class="cart-btn t-hdr-cart" onclick="openCart()">
-          🛒 <span class="cart-count" id="cart-count" style="display:none">0</span>
-        </button>
       </div>
     </div>
   </header>
@@ -51,7 +48,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="card-body">
             <h3>Wireless Earbuds Pro</h3>
             <div class="price">$49.99<span class="old">$79.99</span></div>
-            <button class="btn btn-primary t-add-earbuds" data-add="p1" onclick="addToCart('p1')">Add to Cart</button>
+            <button class="btn btn-primary t-buy-earbuds" onclick="buyNow('p1')">Buy Now</button>
           </div>
         </div>
 
@@ -61,7 +58,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="card-body">
             <h3>Smart Watch Band</h3>
             <div class="price">$29.99<span class="old">$39.99</span></div>
-            <button class="btn btn-primary t-add-watch" data-add="p2" onclick="addToCart('p2')">Add to Cart</button>
+            <button class="btn btn-primary t-buy-watch" onclick="buyNow('p2')">Buy Now</button>
           </div>
         </div>
 
@@ -71,7 +68,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="card-body">
             <h3>USB-C Fast Charger 65W</h3>
             <div class="price">$19.99</div>
-            <button class="btn btn-primary t-add-charger" data-add="p3" onclick="addToCart('p3')">Add to Cart</button>
+            <button class="btn btn-primary t-buy-charger" onclick="buyNow('p3')">Buy Now</button>
           </div>
         </div>
 
@@ -81,7 +78,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="card-body">
             <h3>Phone Stand Holder</h3>
             <div class="price">$12.99<span class="old">$19.99</span></div>
-            <button class="btn btn-primary t-add-stand" data-add="p4" onclick="addToCart('p4')">Add to Cart</button>
+            <button class="btn btn-primary t-buy-stand" onclick="buyNow('p4')">Buy Now</button>
           </div>
         </div>
 
@@ -117,25 +114,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a href="https://wa.me/1234567890" class="wa-float t-wa-float" target="_blank" rel="noopener">
     💬 Chat
   </a>
-
-  <!-- ===== Cart Overlay & Panel ===== -->
-  <div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
-  <div class="cart-panel" id="cart-panel">
-    <div class="cart-panel-header">
-      <h3>Your Cart</h3>
-      <button class="cart-close t-cart-close" onclick="closeCart()">✕</button>
-    </div>
-    <div class="cart-items" id="cart-items">
-      <div class="cart-empty" id="cart-empty-msg">Your cart is empty.</div>
-    </div>
-    <div class="cart-panel-footer">
-      <div class="cart-total">
-        <span>Total</span>
-        <span id="cart-total">$0.00</span>
-      </div>
-      <button class="btn btn-primary btn-lg t-cart-checkout" style="width:100%;" onclick="openCheckout()">Proceed to Checkout</button>
-    </div>
-  </div>
 
   <!-- ===== Checkout Modal ===== -->
   <div class="checkout-modal" id="checkout-modal">
